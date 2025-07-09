@@ -2,8 +2,9 @@
 
 import com.TaskManager.TaskManager.dto.Task;
 import com.TaskManager.TaskManager.repositories.TaskRepo;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.beans.factory.annotation.Autowired;
+
 
 import java.util.List;
 
@@ -18,12 +19,12 @@ public class TaskController {
         this.taskRepo = taskRepo;
     }
 
-    @GetMapping
+    @GetMapping("/get")
     public List<Task> getTasks() {
         return taskRepo.findAll();
     }
 
-    @PostMapping
+    @PostMapping("/post")
     public Task postTask(@RequestBody Task task) {
         return taskRepo.save(task);
     }

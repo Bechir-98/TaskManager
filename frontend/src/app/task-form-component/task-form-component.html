@@ -1,0 +1,22 @@
+<form (ngSubmit)="submitForm()" #taskForm="ngForm" class="format">
+  <label for="task">Task</label>
+  <input type="text" name="task" id="task" [(ngModel)]="task" class="input" />
+
+  <label for="description">Description</label>
+  <input type="text" name="description" id="description" [(ngModel)]="description" class="input" />
+
+  <label for="priority">Priority</label>
+  <input list="priorityOptions" name="priority" id="priority" [(ngModel)]="priority" class="input" />
+  <datalist id="priorityOptions">
+    <option value="Very High"></option>
+    <option value="High"></option>
+    <option value="Moderate"></option>
+    <option value="Not a Priority"></option>
+    <option value="Deniable"></option>
+  </datalist>
+
+  <label for="date">Date</label>
+  <input type="datetime-local" name="date" id="date" [(ngModel)]="date" class="input" />
+
+  <button type="submit">Submit</button>
+</form>

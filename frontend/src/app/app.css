@@ -1,0 +1,46 @@
+.main {
+  display: flex;
+  height: 100vh; /* full viewport height */
+  overflow: hidden; /* prevent overflow */
+}
+
+/* Navigation sidebar */
+.nav {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start; /* Align items at the top */
+  background-color: cadetblue;
+  width: 15%; /* Slightly wider for usability */
+  min-width: 200px; /* Ensure minimum width */
+  padding: 1rem;
+  box-sizing: border-box;
+  height: 100vh; /* full height */
+}
+
+/* Main content area */
+.body {
+  flex: 1; /* Take remaining space */
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  box-sizing: border-box;
+  overflow-y: auto; /* Scroll if content is tall */
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .main {
+    flex-direction: column;
+  }
+
+  .nav {
+    width: 100%;
+    height: auto;
+    min-width: unset;
+  }
+
+  .body {
+    width: 100%;
+    height: auto;
+  }
+}
